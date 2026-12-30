@@ -60,6 +60,38 @@ summary{cursor:pointer;min-height:32px}
 .btn-dark{text-decoration:none;background:#1A2433;color:#fff;font-weight:700;font-size:16px;padding:14px 24px;border-radius:12px;min-height:52px;display:flex;align-items:center}
 [hidden]{display:none!important}
 </style>
+<script>
+// ===== 방문 통계 (구글 애널리틱스 4) — GA_ID가 비어 있으면 아무것도 보내지 않음 =====
+var GA_ID = 'G-VGLV65Z71Y';  // 구글 애널리틱스 측정 ID (틈가드 랜딩)
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+if (GA_ID) {
+  var gaS = document.createElement('script'); gaS.async = true;
+  gaS.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(gaS);
+  gtag('js', new Date()); gtag('config', GA_ID);
+}
+// 유입 경로: 주소 뒤 ?src=2편 처럼 붙이면 기억해 둠 (신청서·통계에 같이 기록)
+var TG_SRC = (function(){
+  var v = '';
+  try {
+    var q = new URLSearchParams(location.search);
+    v = q.get('src') || q.get('utm_source') || '';
+    if (v) sessionStorage.setItem('tg_src', v);
+    else v = sessionStorage.getItem('tg_src') || '';
+    if (!v) {
+      var h = document.referrer ? new URL(document.referrer).hostname : '';
+      v = (h && h !== location.hostname) ? h : '직접 방문';
+      sessionStorage.setItem('tg_src', v);
+    }
+  } catch (e) { v = v || '알 수 없음'; }
+  return v;
+})();
+function tgEvent(name, extra){
+  if (!GA_ID) return;
+  var p = { src: TG_SRC }; for (var k in (extra || {})) p[k] = extra[k];
+  gtag('event', name, p);
+}
+</script>
 </head>
 <body>
 <header><div class="wrap">
@@ -204,7 +236,8 @@ renderDate();
 
 // 유입 경로: 주소 뒤 ?src=블로그 처럼 붙이면 시트 '유입 경로'에 기록
 var params = new URLSearchParams(location.search);
-var source = params.get('src') || params.get('utm_source') || (document.referrer ? new URL(document.referrer).hostname : '직접 방문');
+var source = TG_SRC;  // 랜딩에서 넘겨받은 유입 경로 (없으면 들어온 곳)
+tgEvent('quote_view');
 
 function fail(msg){ $('err').textContent = msg; $('err').hidden = false; }
 
@@ -226,6 +259,7 @@ $('f').addEventListener('submit', function(e){
       if (!res.ok) throw new Error(res.error || 'fail');
       $('dName').textContent = name; $('dPhone').textContent = phone;
       $('dType').textContent = state.type; $('dWhen').textContent = d.label + ' ' + state.time; $('dRegion').textContent = state.region;
+      tgEvent('generate_lead', { type: state.type, region: state.region });
       $('formView').hidden = true; $('doneView').hidden = false; window.scrollTo(0, 0);
     })
     .catch(function(){
