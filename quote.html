@@ -12,9 +12,9 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#F6F8FB;font-family:'Noto Sans KR',system-ui,sans-serif;color:#1A2433;word-break:keep-all;line-height:1.6;font-size:17px}
-a{color:#0B6FB8}a:hover{color:#08507F}
+a{color:#16508C}a:hover{color:#0E3A66}
 input,textarea,button{font-family:inherit}
-input:focus,textarea:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #0B6FB8;outline-offset:2px}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #16508C;outline-offset:2px}
 input::placeholder,textarea::placeholder{color:#6B7482}
 .wrap{max-width:680px;margin:0 auto;padding:0 20px}
 header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #E3E8EF}
@@ -29,7 +29,7 @@ main{padding:28px 0 64px;display:flex;flex-direction:column;gap:22px}
 .back{align-self:flex-start;font-size:15px;text-decoration:none;color:#4A5566;min-height:44px;display:flex;align-items:center;gap:6px}
 h1{margin:0;font-size:clamp(26px,6.4vw,36px);line-height:1.3;font-weight:900;letter-spacing:-1px}
 .lead{margin:8px 0 0;font-size:16px;color:#4A5566}
-.notice{background:#FDF3E1;border-radius:14px;padding:14px 16px;display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.notice{background:#F4F1EA;border-radius:14px;padding:14px 16px;display:flex;gap:10px;align-items:flex-start;font-size:15px}
 form{background:#fff;border-radius:20px;border:1px solid #E3E8EF;padding:clamp(20px,5vw,30px);display:flex;flex-direction:column;gap:26px}
 fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 legend,.lbl{font-size:18px;font-weight:700;padding:0;margin-bottom:10px}
@@ -38,16 +38,16 @@ legend,.lbl{font-size:18px;font-weight:700;padding:0;margin-bottom:10px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .pill{width:100%;min-height:56px;border-radius:12px;padding:10px;cursor:pointer;text-align:center;font-size:17px;font-weight:700;background:#fff;color:#1A2433;border:1.5px solid #C5CED9}
 .pill small{display:block;font-size:13px;font-weight:400;margin-top:2px}
-.pill[aria-pressed="true"]{background:#EAF5FD;color:#0B6FB8;border:2px solid #0B6FB8}
+.pill[aria-pressed="true"]{background:#EEF2F7;color:#16508C;border:2px solid #16508C}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:8px 16px;border-radius:999px;font-size:16px;cursor:pointer;background:#fff;color:#1A2433;border:1.5px solid #C5CED9}
-.chip[aria-pressed="true"]{background:#EAF5FD;color:#0B6FB8;border:2px solid #0B6FB8;font-weight:700}
+.chip[aria-pressed="true"]{background:#EEF2F7;color:#16508C;border:2px solid #16508C;font-weight:700}
 .help{margin:0;font-size:15px;color:#4A5566}
 label.field{display:flex;flex-direction:column;gap:8px;font-size:18px;font-weight:700}
 .input{height:56px;border:1px solid #C5CED9;border-radius:12px;padding:0 16px;font-size:17px;font-weight:400;background:#fff;color:#1A2433}
 textarea.input{height:auto;padding:14px 16px;resize:vertical}
 .consent{display:flex;gap:12px;align-items:center;font-size:17px;font-weight:700;cursor:pointer;min-height:44px}
-.consent input{width:24px;height:24px;margin:0;flex:none;accent-color:#0B6FB8}
+.consent input{width:24px;height:24px;margin:0;flex:none;accent-color:#16508C}
 details{font-size:15px;color:#4A5566;padding-left:36px}
 summary{cursor:pointer;min-height:32px}
 .error{margin:0;background:#FEF3F2;color:#B42318;font-size:16px;font-weight:700;padding:12px 16px;border-radius:10px}
@@ -75,7 +75,7 @@ summary{cursor:pointer;min-height:32px}
 <p class="lead">연락처를 남기면 전화 상담 후 방문 일정을 안내해 드려요.</p>
 </div>
 <div class="notice">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A5A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A5566" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
 <span>현재 <strong>서울·경기 지역만 시공</strong>할 수 있어요. 방문 실측비 1만 원은 시공하시면 전액 차감돼요.</span>
 </div>
 
@@ -155,7 +155,7 @@ summary{cursor:pointer;min-height:32px}
 </main>
 
 <main id="doneView" class="done" hidden>
-<span style="width:72px;height:72px;border-radius:50%;background:#FDF3E1;display:flex;align-items:center;justify-content:center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#0B6FB8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
+<span style="width:72px;height:72px;border-radius:50%;background:#F4F1EA;display:flex;align-items:center;justify-content:center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#16508C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
 <h1 style="font-size:clamp(24px,6vw,32px)"><span id="dName"></span>님, 상담 신청이 접수됐어요</h1>
 <p class="help" style="font-size:17px">희망하신 시간에 맞춰 <span id="dPhone"></span>로 연락드릴게요.</p>
 <div class="summary">
