@@ -660,8 +660,11 @@ function tgEvent(name, extra){
 (function(){
   if (GA_ID) { var n = document.getElementById('statNote'); if (n) n.hidden = false; }
   // 신청서로 넘어갈 때 유입 경로를 같이 넘김
-  Array.prototype.forEach.call(document.querySelectorAll('a[href="quote.html"]'), function(a){
-    a.href = 'quote.html?src=' + encodeURIComponent(TG_SRC);
+  // 배포하면 넷리파이가 quote.html 링크를 /quote로 바꾸므로 둘 다 잡는다
+  var isQuote = function(h){ return /(^|\/)quote(\.html)?(\?|#|$)/.test(h || ''); };
+  Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function(a){
+    var h = a.getAttribute('href');
+    if (isQuote(h) && h.indexOf('src=') < 0) a.setAttribute('href', h.split('#')[0] + (h.indexOf('?') < 0 ? '?' : '&') + 'src=' + encodeURIComponent(TG_SRC));
   });
   var secOf = function(el){ var s = el.closest('[data-sec]'); return s ? s.getAttribute('data-sec') : (el.closest('header') ? '상단바' : '하단고정버튼'); };
   document.addEventListener('click', function(e){
@@ -670,7 +673,7 @@ function tgEvent(name, extra){
     if (h.indexOf('sms:') === 0) tgEvent('contact_sms', { place: secOf(a) });
     else if (h.indexOf('tel:1555') === 0) tgEvent('as_tel', { place: secOf(a) });
     else if (h.indexOf('tel:') === 0) tgEvent('contact_tel', { place: secOf(a) });
-    else if (h.indexOf('quote.html') === 0) tgEvent('quote_open', { place: secOf(a) });
+    else if (isQuote(h.split('?')[0])) tgEvent('quote_open', { place: secOf(a) });
     else if (h.indexOf('images/') === 0) tgEvent('proof_open', { file: h });
   });
   // 어느 구간까지 봤는지
