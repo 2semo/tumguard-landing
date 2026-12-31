@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>야무진홈닥터 · 틈가드 간편 상담·방문상담 신청</title>
+<title>야무진홈닥터 · 틈가드 상담예약</title>
 <meta name="description" content="틈가드 간편 상담·방문상담 신청 (서울·경기)">
 <link rel="icon" href="images/logo.png">
 <link rel="apple-touch-icon" href="images/logo_square.png">
@@ -106,7 +106,7 @@ function tgEvent(name, extra){
 <main id="formView">
 <a class="back" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>틈가드 안내로 돌아가기</a>
 <div>
-<h1>상담 신청</h1>
+<h1>야무진 상담예약</h1>
 <p class="lead">연락처만 남기면 전화로 상담해 드려요.</p>
 </div>
 <div class="notice">
@@ -136,32 +136,16 @@ function tgEvent(name, extra){
 <span class="help" style="font-weight:400">비워 두시면 확인하는 대로 연락드려요.</span>
 </label>
 
-<fieldset>
-<legend>가장 불편한 점 <span class="opt">(선택 · 여러 개)</span></legend>
-<div class="chips" id="worries">
-<button type="button" class="chip" aria-pressed="false">찬바람·외풍</button>
-<button type="button" class="chip" aria-pressed="false">난방비</button>
-<button type="button" class="chip" aria-pressed="false">냄새</button>
-<button type="button" class="chip" aria-pressed="false">먼지</button>
-<button type="button" class="chip" aria-pressed="false">소음</button>
-<button type="button" class="chip" aria-pressed="false">벌레</button>
-</div>
-</fieldset>
-
-<label class="field"><span>추가 문의 <span class="opt">(선택)</span></span>
-<textarea class="input" id="memo" rows="3" placeholder="창 개수, 바람이 드는 위치 등 편하게 알려주세요"></textarea>
-</label>
-
 <div style="display:flex;flex-direction:column;gap:8px">
 <label class="consent"><input type="checkbox" id="consent">[필수] 개인정보 수집·이용 동의</label>
 <details><summary>자세히 보기</summary>
-<p style="margin:6px 0 0">수집 항목: 연락처(필수), 이름·지역·상담 희망 시간·문의 내용(선택)<br>이용 목적: 상담 연락 및 방문 실측 일정 안내<br>보유 기간: 상담 완료 후 1년, 이후 파기<br>동의하지 않으실 수 있으나, 이 경우 상담 신청이 어려워요.</p>
+<p style="margin:6px 0 0">수집 항목: 연락처(필수), 이름·지역·상담 희망 시간(선택)<br>이용 목적: 상담 연락 및 방문 실측 일정 안내<br>보유 기간: 상담 완료 후 1년, 이후 파기<br>동의하지 않으실 수 있으나, 이 경우 상담 신청이 어려워요.</p>
 </details>
 </div>
 
 <div class="submitbar">
 <p class="error" id="err" role="alert" hidden></p>
-<button type="submit" class="submit" id="submitBtn">상담 신청하기</button>
+<button type="submit" class="submit" id="submitBtn">상담 예약하기</button>
 <p class="help">전화 문의도 가능합니다 · <a href="tel:01027931920" style="font-weight:700">010-2793-1920</a></p>
 </div>
 </form>
@@ -169,7 +153,7 @@ function tgEvent(name, extra){
 
 <main id="doneView" class="done" hidden>
 <span style="width:72px;height:72px;border-radius:50%;background:#F4F1EA;display:flex;align-items:center;justify-content:center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#16508C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
-<h1 style="font-size:clamp(24px,6vw,32px)"><span id="dName"></span>상담 신청이 접수됐어요</h1>
+<h1 style="font-size:clamp(24px,6vw,32px)"><span id="dName"></span>상담 예약이 접수됐어요</h1>
 <p class="help" style="font-size:17px"><span id="dPhone"></span>로 연락드릴게요.</p>
 <div class="summary">
 <div><span>상담 희망 시간</span><strong id="dWhen"></strong></div>
@@ -195,10 +179,6 @@ document.querySelectorAll('[data-group]').forEach(function(g){
     state[g.dataset.group] = on ? '' : b.dataset.v; $('err').hidden = true;
   });
 });
-$('worries').addEventListener('click', function(e){
-  var b = e.target.closest('button'); if (!b) return;
-  b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
-});
 
 // 유입 경로: 주소 뒤 ?src=블로그 처럼 붙이면 시트 '유입 경로'에 기록
 var source = TG_SRC;  // 랜딩에서 넘겨받은 유입 경로 (없으면 들어온 곳)
@@ -211,8 +191,7 @@ $('f').addEventListener('submit', function(e){
   var name = $('name').value.trim(), phone = $('phone').value.trim(), when = $('when').value.trim();
   if (phone.replace(/[^0-9]/g,'').length < 9) { $('phone').focus(); return fail('연락처를 정확히 입력해 주세요.'); }
   if (!$('consent').checked) return fail('개인정보 수집·이용에 동의해 주세요.');
-  var worries = [].map.call(document.querySelectorAll('#worries [aria-pressed="true"]'), function(b){ return b.textContent; });
-  var payload = { type: '전화 상담', date: '', time: when, region: state.region, name: name, phone: phone, worries: worries, memo: $('memo').value.trim(), consent: true, source: source };
+  var payload = { type: '전화 상담', date: '', time: when, region: state.region, name: name, phone: phone, worries: [], memo: '', consent: true, source: source };
   var btn = $('submitBtn'); btn.disabled = true; btn.textContent = '접수 중…';
   fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
     .then(function(r){ return r.json(); })
@@ -225,7 +204,7 @@ $('f').addEventListener('submit', function(e){
       $('formView').hidden = true; $('doneView').hidden = false; window.scrollTo(0, 0);
     })
     .catch(function(){
-      btn.disabled = false; btn.textContent = '상담 신청하기';
+      btn.disabled = false; btn.textContent = '상담 예약하기';
       fail('접수 중 문제가 생겼어요. 잠시 후 다시 시도하시거나 010-2793-1920로 전화 주세요.');
     });
 });
