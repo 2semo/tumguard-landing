@@ -61,6 +61,10 @@ summary{cursor:pointer;min-height:32px}
 .summary div{display:flex;justify-content:space-between;gap:12px}
 .summary span{color:#4A5566}
 .btn-dark{text-decoration:none;background:#1A2433;color:#fff;font-weight:700;font-size:16px;padding:14px 24px;border-radius:12px;min-height:52px;display:flex;align-items:center}
+.photoask{width:100%;background:#F4F1EA;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.photoask strong{font-size:19px;font-weight:900}
+.photoask p{margin:0;font-size:16px;color:#4A5566}
+.photoask a{margin-top:6px;text-decoration:none;background:#D8F84A;color:#141414;border:2px solid #141414;border-radius:14px;min-height:58px;font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px}
 [hidden]{display:none!important}
 </style>
 <script>
@@ -99,7 +103,7 @@ function tgEvent(name, extra){
 <body>
 <header><div class="wrap">
 <a class="brand" href="index.html"><img src="images/logo.png" alt=""><span>야무진홈</span></a>
-<a class="tel" href="sms:01027931920?&amp;body=%5B%ED%8B%88%EA%B0%80%EB%93%9C%20%EB%AC%B8%EC%9D%98%5D%0A%EC%A7%80%EC%97%AD%3A%0A%ED%8F%89%ED%98%95%3A%0A%EC%B0%BD%20%EA%B0%9C%EC%88%98%3A"><span class="tel-desktop">문자 문의 010-2793-1920</span><span class="tel-mobile">문자 문의</span></a>
+<a class="tel" href="sms:01027931920?&amp;body=%5B%ED%8B%88%EA%B0%80%EB%93%9C%20%EC%82%AC%EC%A7%84%20%EC%83%81%EB%8B%B4%5D%0A%EC%B0%BD%EB%AC%B8%20%EC%82%AC%EC%A7%84%EC%9D%B4%EC%97%90%EC%9A%94.%20%EC%8B%9C%EA%B3%B5%EC%9D%B4%20%ED%95%84%EC%9A%94%ED%95%9C%EC%A7%80%20%EB%B4%90%20%EC%A3%BC%EC%84%B8%EC%9A%94.%0A%EC%A7%80%EC%97%AD%3A%0A%ED%8F%89%ED%98%95%3A"><span class="tel-desktop">문자 문의 010-2793-1920</span><span class="tel-mobile">문자 문의</span></a>
 </div></header>
 
 <div class="wrap">
@@ -159,6 +163,11 @@ function tgEvent(name, extra){
 <div><span>상담 희망 시간</span><strong id="dWhen"></strong></div>
 <div id="dRegionRow"><span>지역</span><strong id="dRegion"></strong></div>
 </div>
+<div class="photoask">
+<strong>창문 사진이 있으면 더 정확해요</strong>
+<p>문자로 한 장만 보내 주세요.<br>먼저 보고 전화드릴게요.</p>
+<a id="dSms" href="sms:01027931920?&amp;body=%5B%ED%8B%88%EA%B0%80%EB%93%9C%20%EC%82%AC%EC%A7%84%20%EC%83%81%EB%8B%B4%5D%0A%EB%B0%A9%EA%B8%88%20%EC%83%81%EB%8B%B4%EC%98%88%EC%95%BD%20%EB%82%A8%EA%B2%BC%EC%96%B4%EC%9A%94.%20%EC%B0%BD%EB%AC%B8%20%EC%82%AC%EC%A7%84%EC%9D%B4%EC%97%90%EC%9A%94."><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13.5" r="3.6"></circle></svg>창문 사진 보내기</a>
+</div>
 <a class="btn-dark" href="index.html">틈가드 안내 다시 보기</a>
 </main>
 </div>
@@ -183,6 +192,7 @@ document.querySelectorAll('[data-group]').forEach(function(g){
 // 유입 경로: 주소 뒤 ?src=블로그 처럼 붙이면 시트 '유입 경로'에 기록
 var source = TG_SRC;  // 랜딩에서 넘겨받은 유입 경로 (없으면 들어온 곳)
 tgEvent('quote_view');
+$('dSms').addEventListener('click', function(){ tgEvent('contact_sms', { place: '신청완료' }); });
 
 function fail(msg){ $('err').textContent = msg; $('err').hidden = false; }
 
