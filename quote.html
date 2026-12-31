@@ -53,6 +53,9 @@ summary{cursor:pointer;min-height:32px}
 .error{margin:0;background:#FEF3F2;color:#B42318;font-size:16px;font-weight:700;padding:12px 16px;border-radius:10px}
 .submit{height:60px;border:2px solid #141414;border-radius:14px;background:#D8F84A;color:#141414;font-size:19px;font-weight:900;cursor:pointer}
 .submit[disabled]{opacity:.6;cursor:wait}
+.submitbar{position:sticky;bottom:0;z-index:10;background:#fff;margin:0 calc(-1 * clamp(20px,5vw,30px)) calc(-1 * clamp(20px,5vw,30px));padding:12px clamp(20px,5vw,30px) calc(14px + env(safe-area-inset-bottom));border-top:1px solid #E3E8EF;border-radius:0 0 20px 20px;display:flex;flex-direction:column;gap:8px;box-shadow:0 -6px 16px rgba(26,36,51,.06)}
+.submitbar .submit{width:100%}
+.submitbar .help{text-align:center;font-size:14px}
 .done{padding:64px 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
 .summary{width:100%;background:#fff;border:1px solid #E3E8EF;border-radius:18px;padding:22px;text-align:left;display:flex;flex-direction:column;gap:10px;font-size:16px}
 .summary div{display:flex;justify-content:space-between;gap:12px}
@@ -103,8 +106,8 @@ function tgEvent(name, extra){
 <main id="formView">
 <a class="back" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>틈가드 안내로 돌아가기</a>
 <div>
-<h1>간편 상담 · 방문상담 신청</h1>
-<p class="lead">연락처를 남기면 전화 상담 후 방문 일정을 안내해 드려요.</p>
+<h1>상담 신청</h1>
+<p class="lead">연락처만 남기면 전화로 상담해 드려요.</p>
 </div>
 <div class="notice">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A5566" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
@@ -112,53 +115,29 @@ function tgEvent(name, extra){
 </div>
 
 <form id="f" novalidate>
-<fieldset>
-<legend>상담 방식 <span class="req">*</span></legend>
-<div class="grid2" data-group="type">
-<button type="button" class="pill" data-v="간편 상담(전화)" aria-pressed="true">간편 상담<small>전화로 먼저 상담</small></button>
-<button type="button" class="pill" data-v="방문상담" aria-pressed="false">방문상담<small>실측비 1만 원 · 시공 시 차감</small></button>
-</div>
-</fieldset>
-
-<fieldset>
-<legend>상담 희망일 <span class="req">*</span></legend>
-<div class="grid2" data-group="day">
-<button type="button" class="pill" data-v="tomorrow" aria-pressed="true">내일</button>
-<button type="button" class="pill" data-v="pick" aria-pressed="false">날짜 선택</button>
-</div>
-<label class="field" id="dateWrap" hidden style="font-size:15px;font-weight:500">날짜를 골라주세요
-<input class="input" type="date" id="date">
+<label class="field"><span>연락처 <span class="req">*</span></span>
+<input class="input" type="tel" id="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000">
 </label>
-<p class="help">희망 상담일: <strong id="dateLabel" style="color:#1A2433"></strong></p>
-</fieldset>
+
+<label class="field"><span>이름 <span class="opt">(선택)</span></span>
+<input class="input" type="text" id="name" autocomplete="name" placeholder="성함을 입력해 주세요">
+</label>
 
 <fieldset>
-<legend>상담 희망시간 <span class="req">*</span></legend>
-<div class="grid2" data-group="time">
-<button type="button" class="pill" data-v="오전" aria-pressed="false">오전</button>
-<button type="button" class="pill" data-v="오후" aria-pressed="false">오후</button>
-</div>
-<p class="help">희망 시간이에요. 접수 확인 후 연락드리며, 운영시간 외 요청은 다음 영업일에 확인해요.</p>
-</fieldset>
-
-<fieldset>
-<legend>지역 <span class="req">*</span></legend>
+<legend>지역 <span class="opt">(선택)</span></legend>
 <div class="grid2" data-group="region">
 <button type="button" class="pill" data-v="서울" aria-pressed="false">서울</button>
 <button type="button" class="pill" data-v="경기" aria-pressed="false">경기</button>
 </div>
 </fieldset>
 
-<label class="field"><span>이름 <span class="req">*</span></span>
-<input class="input" type="text" id="name" autocomplete="name" placeholder="성함을 입력해 주세요">
-</label>
-
-<label class="field"><span>연락처 <span class="req">*</span></span>
-<input class="input" type="tel" id="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000">
+<label class="field"><span>상담 희망 시간 <span class="opt">(선택)</span></span>
+<input class="input" type="text" id="when" placeholder="예: 내일 오후 2시 이후, 평일 저녁">
+<span class="help" style="font-weight:400">비워 두시면 확인하는 대로 연락드려요.</span>
 </label>
 
 <fieldset>
-<legend>가장 불편한 점 <span class="opt">(여러 개 선택)</span></legend>
+<legend>가장 불편한 점 <span class="opt">(선택 · 여러 개)</span></legend>
 <div class="chips" id="worries">
 <button type="button" class="chip" aria-pressed="false">찬바람·외풍</button>
 <button type="button" class="chip" aria-pressed="false">난방비</button>
@@ -170,30 +149,31 @@ function tgEvent(name, extra){
 </fieldset>
 
 <label class="field"><span>추가 문의 <span class="opt">(선택)</span></span>
-<textarea class="input" id="memo" rows="4" placeholder="창 개수, 바람이 드는 위치 등 편하게 알려주세요"></textarea>
+<textarea class="input" id="memo" rows="3" placeholder="창 개수, 바람이 드는 위치 등 편하게 알려주세요"></textarea>
 </label>
 
 <div style="display:flex;flex-direction:column;gap:8px">
 <label class="consent"><input type="checkbox" id="consent">[필수] 개인정보 수집·이용 동의</label>
 <details><summary>자세히 보기</summary>
-<p style="margin:6px 0 0">수집 항목: 이름, 연락처, 지역, 상담 희망일·시간, 문의 내용<br>이용 목적: 상담 연락 및 방문 실측 일정 안내<br>보유 기간: 상담 완료 후 1년, 이후 파기<br>동의하지 않으실 수 있으나, 이 경우 상담 신청이 어려워요.</p>
+<p style="margin:6px 0 0">수집 항목: 연락처(필수), 이름·지역·상담 희망 시간·문의 내용(선택)<br>이용 목적: 상담 연락 및 방문 실측 일정 안내<br>보유 기간: 상담 완료 후 1년, 이후 파기<br>동의하지 않으실 수 있으나, 이 경우 상담 신청이 어려워요.</p>
 </details>
 </div>
 
+<div class="submitbar">
 <p class="error" id="err" role="alert" hidden></p>
 <button type="submit" class="submit" id="submitBtn">상담 신청하기</button>
+<p class="help">전화 문의도 가능합니다 · <a href="tel:01027931920" style="font-weight:700">010-2793-1920</a></p>
+</div>
 </form>
-<p class="help" style="text-align:center">급하시면 바로 전화 주세요 · <a href="tel:01027931920" style="font-weight:700">010-2793-1920</a></p>
 </main>
 
 <main id="doneView" class="done" hidden>
 <span style="width:72px;height:72px;border-radius:50%;background:#F4F1EA;display:flex;align-items:center;justify-content:center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#16508C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
-<h1 style="font-size:clamp(24px,6vw,32px)"><span id="dName"></span>님, 상담 신청이 접수됐어요</h1>
-<p class="help" style="font-size:17px">희망하신 시간에 맞춰 <span id="dPhone"></span>로 연락드릴게요.</p>
+<h1 style="font-size:clamp(24px,6vw,32px)"><span id="dName"></span>상담 신청이 접수됐어요</h1>
+<p class="help" style="font-size:17px"><span id="dPhone"></span>로 연락드릴게요.</p>
 <div class="summary">
-<div><span>상담 방식</span><strong id="dType"></strong></div>
-<div><span>희망 일시</span><strong id="dWhen"></strong></div>
-<div><span>지역</span><strong id="dRegion"></strong></div>
+<div><span>상담 희망 시간</span><strong id="dWhen"></strong></div>
+<div id="dRegionRow"><span>지역</span><strong id="dRegion"></strong></div>
 </div>
 <a class="btn-dark" href="index.html">틈가드 안내 다시 보기</a>
 </main>
@@ -203,39 +183,24 @@ function tgEvent(name, extra){
 // 구글 시트 연동 주소 (Apps Script 웹 앱)
 var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzTg5VwM2IGRs-hQzmHTYjk8uGidtoHzSFsY78XrW-jWdNPSpSF5UK1aoS8_tKane0W2w/exec';
 
-var state = { type: '간편 상담(전화)', day: 'tomorrow', time: '', region: '' };
-var W = ['일','월','화','수','목','금','토'];
-function fmt(d){ return (d.getMonth()+1)+'월 '+d.getDate()+'일 ('+W[d.getDay()]+')'; }
-function iso(d){ var p=function(n){return (n<10?'0':'')+n}; return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
-var tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate()+1);
+var state = { region: '' };
 var $ = function(id){ return document.getElementById(id); };
-$('date').min = iso(tomorrow);
 
-function dateValue(){
-  if (state.day === 'tomorrow') return { iso: iso(tomorrow), label: fmt(tomorrow) };
-  var v = $('date').value; if (!v) return null;
-  var p = v.split('-'); return { iso: v, label: fmt(new Date(+p[0], +p[1]-1, +p[2])) };
-}
-function renderDate(){
-  $('dateWrap').hidden = state.day !== 'pick';
-  var d = dateValue(); $('dateLabel').textContent = d ? d.label : '날짜를 골라주세요';
-}
 document.querySelectorAll('[data-group]').forEach(function(g){
   g.addEventListener('click', function(e){
     var b = e.target.closest('button'); if (!b) return;
-    g.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-    state[g.dataset.group] = b.dataset.v; $('err').hidden = true; renderDate();
+    var on = b.getAttribute('aria-pressed') === 'true';   // 다시 누르면 선택 해제
+    g.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', 'false'); });
+    b.setAttribute('aria-pressed', on ? 'false' : 'true');
+    state[g.dataset.group] = on ? '' : b.dataset.v; $('err').hidden = true;
   });
 });
-$('date').addEventListener('change', renderDate);
 $('worries').addEventListener('click', function(e){
   var b = e.target.closest('button'); if (!b) return;
   b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
 });
-renderDate();
 
 // 유입 경로: 주소 뒤 ?src=블로그 처럼 붙이면 시트 '유입 경로'에 기록
-var params = new URLSearchParams(location.search);
 var source = TG_SRC;  // 랜딩에서 넘겨받은 유입 경로 (없으면 들어온 곳)
 tgEvent('quote_view');
 
@@ -243,23 +208,20 @@ function fail(msg){ $('err').textContent = msg; $('err').hidden = false; }
 
 $('f').addEventListener('submit', function(e){
   e.preventDefault();
-  var d = dateValue(), name = $('name').value.trim(), phone = $('phone').value.trim();
-  if (!d) return fail('상담 희망 날짜를 골라주세요.');
-  if (!state.time) return fail('상담 희망시간(오전/오후)을 골라주세요.');
-  if (!state.region) return fail('지역(서울/경기)을 골라주세요.');
-  if (!name) return fail('이름을 입력해 주세요.');
-  if (phone.replace(/[^0-9]/g,'').length < 10) return fail('연락처를 정확히 입력해 주세요.');
+  var name = $('name').value.trim(), phone = $('phone').value.trim(), when = $('when').value.trim();
+  if (phone.replace(/[^0-9]/g,'').length < 9) { $('phone').focus(); return fail('연락처를 정확히 입력해 주세요.'); }
   if (!$('consent').checked) return fail('개인정보 수집·이용에 동의해 주세요.');
   var worries = [].map.call(document.querySelectorAll('#worries [aria-pressed="true"]'), function(b){ return b.textContent; });
-  var payload = { type: state.type, date: d.label, time: state.time, region: state.region, name: name, phone: phone, worries: worries, memo: $('memo').value.trim(), consent: true, source: source };
+  var payload = { type: '전화 상담', date: '', time: when, region: state.region, name: name, phone: phone, worries: worries, memo: $('memo').value.trim(), consent: true, source: source };
   var btn = $('submitBtn'); btn.disabled = true; btn.textContent = '접수 중…';
   fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
     .then(function(r){ return r.json(); })
     .then(function(res){
       if (!res.ok) throw new Error(res.error || 'fail');
-      $('dName').textContent = name; $('dPhone').textContent = phone;
-      $('dType').textContent = state.type; $('dWhen').textContent = d.label + ' ' + state.time; $('dRegion').textContent = state.region;
-      tgEvent('generate_lead', { type: state.type, region: state.region });
+      tgEvent('generate_lead', { region: state.region || '미선택' });
+      $('dName').textContent = name ? name + '님, ' : ''; $('dPhone').textContent = phone;
+      $('dWhen').textContent = when || '확인하는 대로 연락';
+      $('dRegion').textContent = state.region; $('dRegionRow').hidden = !state.region;
       $('formView').hidden = true; $('doneView').hidden = false; window.scrollTo(0, 0);
     })
     .catch(function(){
